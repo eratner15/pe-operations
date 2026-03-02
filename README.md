@@ -74,12 +74,33 @@ This plugin is one of 5 in the PE AI Workflows platform:
 
 See the interactive dashboard: [cafecito-ai.com/pe/](https://cafecito-ai.com/pe/)
 
+## Agents
+
+5 role-based AI agents that execute SOP steps across 6 workflows. Each agent maps to specific owner tags from the SOPs and chains together for end-to-end automation.
+
+| Agent | Role | Steps Owned | Workflows |
+|-------|------|-------------|-----------|
+| **pe-analyst** | Data capture & maintenance | 7 | #7, #8, #23, #24 |
+| **pe-associate** | Deal execution & coordination | 5 | #7, #8, #17, #24 |
+| **pe-dealmaker** | Decisions, approvals & strategy | 7 | All 6 |
+| **pe-ops** | Firm infrastructure & admin | 4 | #9, #23, #24 |
+| **pe-system** | Autonomous AI processing | 15 | All 6 |
+
+See [`agents/README.md`](agents/README.md) for full architecture: owner tag mapping, chain diagrams, escalation hierarchy, and invocation details.
+
 ## Structure
 
 ```
 pe-operations/
   .claude-plugin/
     plugin.json          # Plugin manifest
+  agents/
+    pe-analyst.md        # Analyst agent (data capture)
+    pe-associate.md      # Associate agent (deal execution)
+    pe-dealmaker.md      # Dealmaker agent (decisions)
+    pe-ops.md            # Operations agent (infrastructure)
+    pe-system.md         # System agent (AI processing)
+    README.md            # Agent architecture docs
   commands/
     *.md                 # 9 command definitions
   skills/
